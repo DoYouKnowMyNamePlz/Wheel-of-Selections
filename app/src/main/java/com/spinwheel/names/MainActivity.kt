@@ -134,7 +134,8 @@ private fun WheelApp(
     onToggleTheme: () -> Unit,
 ) {
     val context = LocalContext.current
-    val tickPlayer = remember { TickPlayer() }
+    val tickPlayer = remember { TickPlayer(context) }
+    val spinDurationMs = remember { tickPlayer.durationMs().coerceAtLeast(1000) }
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose { tickPlayer.release() }
     }
@@ -162,10 +163,11 @@ private fun WheelApp(
     val rotation by animateFloatAsState(
         targetValue = targetRotation,
         animationSpec = tween(
-            durationMillis = 4700,
+            durationMillis = spinDurationMs,
             easing = CubicBezierEasing(0.10f, 0.82f, 0.14f, 1f),
         ),
         finishedListener = { finalAngle ->
+            tickPlayer.stop()
             val idx = segmentAtPointer(finalAngle, pendingSegments.size)
             if (idx >= 0) winner = pendingSegments[idx]
             spinActive = false
@@ -175,6 +177,9 @@ private fun WheelApp(
     LaunchedEffect(draft) { repository.saveDraft(draft) }
     LaunchedEffect(wheels, activeWheelId) { repository.saveWheels(wheels, activeWheelId) }
     LaunchedEffect(soundEnabled) { repository.saveSound(soundEnabled) }
+    LaunchedEffect(soundEnabled, spinActive) {
+        if (spinActive && !soundEnabled) tickPlayer.stop()
+    }
     LaunchedEffect(darkTheme) {
         repository.saveTheme(if (darkTheme) ThemeMode.AMOLED_DARK else ThemeMode.LIGHT)
         (context as? ComponentActivity)?.window?.let { window ->
@@ -224,9 +229,10 @@ private fun WheelApp(
         winner = null
         pendingSegments = segments
         val winningIndex = Random.nextInt(segments.size)
-        val turns = 5 + Random.nextInt(4)
+        val turns = ((spinDurationMs / 800.0).toInt()).coerceAtLeast(8) + Random.nextInt(5)
         val jitter = (Random.nextFloat() - 0.5f) * 0.5f
         targetRotation = computeTargetRotation(rotation, winningIndex, segments.size, turns, jitter)
+        if (soundEnabled) tickPlayer.start() else tickPlayer.stop()
         spinActive = true
     }
 
@@ -335,9 +341,7 @@ private fun WheelApp(
                     segments = segments,
                     rotation = rotation,
                     isSpinning = spinActive,
-                    soundEnabled = soundEnabled,
                     darkTheme = darkTheme,
-                    tickPlayer = tickPlayer,
                     onSpin = { startSpin() },
                     modifier = Modifier.padding(horizontal = 8.dp),
                 )

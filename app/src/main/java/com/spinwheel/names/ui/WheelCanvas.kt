@@ -2,36 +2,29 @@ package com.spinwheel.names.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.text.drawText
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.spinwheel.names.model.SpinSegment
 import com.spinwheel.names.model.readableTextColor
-import com.spinwheel.names.util.TickPlayer
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.sin
@@ -64,25 +57,12 @@ fun WheelView(
     segments: List<SpinSegment>,
     rotation: Float,
     isSpinning: Boolean,
-    soundEnabled: Boolean,
     darkTheme: Boolean = false,
-    tickPlayer: TickPlayer,
     onSpin: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    var lastTickIndex by remember { mutableIntStateOf(-1) }
-
-    LaunchedEffect(Unit) {
-        snapshotFlow { rotation }.collect { angle ->
-            val idx = segmentAtPointer(angle, segments.size)
-            if (isSpinning && soundEnabled && idx != lastTickIndex && idx >= 0) {
-                tickPlayer.tick()
-            }
-            lastTickIndex = idx
-        }
-    }
 
     Canvas(
         modifier = modifier

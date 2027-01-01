@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.WheelOfNames" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#1B5E91</item>
+        <item name="android:navigationBarColor">#163E5E</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

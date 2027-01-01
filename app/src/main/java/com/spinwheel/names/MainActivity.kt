@@ -515,35 +515,41 @@ private fun WheelApp(
     winner?.let { result ->
         AlertDialog(
             onDismissRequest = { winner = null },
-            title = { Text("Winner!") },
+            title = {
+                Text(
+                    "Winner!",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            },
             text = {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
                     Box(
                         modifier = Modifier
                             .size(72.dp)
-                            .clip(CircleShape),
+                            .clip(CircleShape)
+                            .background(Color(result.color)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clip(CircleShape)
-                                .background(Color(result.color)),
-                        )
                         Text(
                             result.name.take(1).uppercase(),
-                            fontSize = 28.sp,
+                            fontSize = 30.sp,
                             fontWeight = FontWeight.Bold,
                             color = readableTextColor(result.color),
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                            modifier = Modifier.width(64.dp),
                         )
                     }
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(16.dp))
                     Text(
                         result.name,
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
+                        fontSize = 52.sp,
+                        lineHeight = 58.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             },

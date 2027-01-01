@@ -31,3 +31,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## System Requirements
 - Android 7.0 (API 24) or higher.
+
+## Attribution
+- App icon by [Nikita Golubev](https://www.flaticon.com/authors/nikita-golubev) on Flaticon.

@@ -13,6 +13,9 @@ A native Android spin randomizer built with Kotlin and Jetpack Compose.
 - Vivid palette with white slice dividers and radial label alignment.
 - Dark center hub with pin indicator.
 
+## Download APK
+You can download the pre-built ready-to-install APK directly from the [Releases](https://github.com/DoYouKnowMyNamePlz/Wheel-of-Selections/releases) page.
+
 ## Building and Running
 Requires Android SDK 35 and JDK 17+.
 
